@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Clientes</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; background: #f4f7f6; }
+        .box { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h2 { color: #333; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, text-area, select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        button { background: #2b7a78; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; margin-top: 15px; width: 100%; }
+        button:hover { background: #17252a; }
+        a { display: inline-block; margin-top: 10px; color: #2b7a78; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>1. Registrar Nuevo Cliente</h2>
+        <form action="/guardar" method="POST">
+            <label>Nombre:</label>
+            <input type="text" name="nombre" required placeholder="Ej: Juan Pérez">
+            
+            <label>Código Postal (5 dígitos):</label>
+            <input type="text" name="codigo_postal" pattern="[0-9]{5}" required placeholder="Ej: 11011">
+            
+            <label>Crédito Disponible:</label>
+            <input type="number" step="0.01" name="credito_disponible" required placeholder="Ej: 1500.50">
+            
+            <label>Fecha de Registro:</label>
+            <input type="date" name="fecha_registro" required>
+            
+            <label>¿Está Activo?</label>
+            <select name="esta_activo">
+                <option value="1">Sí</option>
+                <option value="0">No</option>
+            </select>
+            
+            <label>Biografía corta:</label>
+            <input type="text" name="perfil_biografia" placeholder="Breve descripción">
+            
+            <button type="submit">Guardar en Base de Datos</button>
+        </form>
+    </div>
+
+    <div class="box" style="text-align: center;">
+        <h2>2. Visualizar Datos</h2>
+        <p>Haz clic abajo para ir al enlace diferente y ver los registros guardados:</p>
+        <a href="/ver-datos" target="_blank">👉 Ver Datos Guardados (/ver-datos)</a>
+    </div>
+
+</body>
+</html>

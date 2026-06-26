@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # Servicio 1: La Base de Datos
+  db:
+    image: mysql:8.0
+    container_name: mysql_contenedor
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: tienda_db
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "3306:3306"
+
+  # Servicio 2: El Servidor Web
+  web:
+    image: node:20-alpine
+    container_name: node_contenedor
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "8080:3000"
+    command: sh -c "npm install mysql2 && node server.js"
+    depends_on:
+      - db
